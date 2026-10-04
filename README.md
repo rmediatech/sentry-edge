@@ -17,6 +17,12 @@
 
 ---
 
+> [!NOTE]
+> **Sovereign Evolution Notice:**  
+> The core acoustic monitoring, hardware telemetry, and zero-inbound telepresence capabilities of this project have been synthesized and upgraded into **[`talos`](https://rmediatech.com)**, the sovereign enterprise outpost and zero-inbound sentinel of the [RMediaTech Sovereign Ecosystem](https://rmediatech.com). This repository is preserved as an open-source technical showcase and reference implementation.
+
+---
+
 ## 📚 Dedicated Documentation & Field Manuals
 
 * 📖 [**Comprehensive Operator Guide & Field Manual**](docs/OPERATOR_GUIDE.md) (`SENTRY-DOC-OP-01`): Real-world endurance deployment walkthrough, 119 verified records, ambient environmental noise DSP adaptation, acoustic spike mechanics (86.2 dB SPL), and the operator playbook.
