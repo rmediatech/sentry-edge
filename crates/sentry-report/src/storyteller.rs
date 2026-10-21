@@ -110,51 +110,25 @@ impl Storyteller {
             }
 
             forensic_timeline.push(ForensicEvent {
-                sequence: rec.sequence,
-                timestamp_utc: rec.timestamp_utc.clone(),
-                timestamp_unix_ns: rec.timestamp_unix_ns.to_string(),
-                subsystem: rec.subsystem.as_str().to_string(),
-                severity: rec.severity.as_str().to_string(),
-                summary: rec.what.summary.clone(),
-                rms_db: rec.what.rms_db,
-                baseline_db: rec.what.baseline_db,
-                delta_db: rec.what.delta_db,
-                duration_ns: rec.what.duration_ns,
-                duration_ps: rec.what.duration_ps.to_string(),
-                record_hash: rec.record_hash.clone(),
-                prev_hash: rec.prev_record_hash.clone(),
-
-                who_identity: rec.who.identity.clone(),
-                who_session_id: rec.who.session_id.clone(),
-                who_token_prefix: rec.who.token_prefix.clone(),
-                who_peer_id: rec.who.peer_id.clone(),
-
-                from_device: rec.from.source_device.clone(),
-                from_thread: rec.from.thread_id.clone(),
-                from_endpoint: rec.from.endpoint.clone(),
-                from_physical_addr: rec.from.physical_addr.clone(),
-
-                to_destination: rec.to.destination_hardware.clone(),
-                to_relay: rec.to.remote_relay.clone(),
-                to_wal: rec.to.database_wal.clone(),
-                to_client: rec.to.client_ui.clone(),
-
-                how_protocol: rec.how.protocol.clone(),
-                how_transport: rec.how.transport.clone(),
-                how_cipher: rec.how.cipher.clone(),
-                how_compression: rec.how.compression.clone(),
-
-                frames_captured: rec.what.frames_captured,
-                shutter_latency_ns: rec.what.shutter_latency_ns,
-                shutter_latency_ps: rec.what.shutter_latency_ps.to_string(),
-                payload_bytes: rec.what.payload_bytes,
-                payload_sha256: rec.what.payload_sha256.clone(),
-
-                cpu_rss_mb: rec.minutiae.cpu_rss_mb,
-                dsp_ema_alpha: rec.minutiae.dsp_ema_alpha,
-                wal_page_count: rec.minutiae.wal_page_count,
-                sqlite_commit_ns: rec.minutiae.sqlite_commit_ns,
-                network_rtt_ms: rec.minutiae.network_rtt_ms,
+                sequence: rec.sequence, timestamp_utc: rec.timestamp_utc.clone(),
+                timestamp_unix_ns: rec.timestamp_unix_ns.to_string(), subsystem: rec.subsystem.as_str().to_string(),
+                severity: rec.severity.as_str().to_string(), summary: rec.what.summary.clone(),
+                rms_db: rec.what.rms_db, baseline_db: rec.what.baseline_db, delta_db: rec.what.delta_db,
+                duration_ns: rec.what.duration_ns, duration_ps: rec.what.duration_ps.to_string(),
+                record_hash: rec.record_hash.clone(), prev_hash: rec.prev_record_hash.clone(),
+                who_identity: rec.who.identity.clone(), who_session_id: rec.who.session_id.clone(),
+                who_token_prefix: rec.who.token_prefix.clone(), who_peer_id: rec.who.peer_id.clone(),
+                from_device: rec.from.source_device.clone(), from_thread: rec.from.thread_id.clone(),
+                from_endpoint: rec.from.endpoint.clone(), from_physical_addr: rec.from.physical_addr.clone(),
+                to_destination: rec.to.destination_hardware.clone(), to_relay: rec.to.remote_relay.clone(),
+                to_wal: rec.to.database_wal.clone(), to_client: rec.to.client_ui.clone(),
+                how_protocol: rec.how.protocol.clone(), how_transport: rec.how.transport.clone(),
+                how_cipher: rec.how.cipher.clone(), how_compression: rec.how.compression.clone(),
+                frames_captured: rec.what.frames_captured, shutter_latency_ns: rec.what.shutter_latency_ns,
+                shutter_latency_ps: rec.what.shutter_latency_ps.to_string(), payload_bytes: rec.what.payload_bytes,
+                payload_sha256: rec.what.payload_sha256.clone(), cpu_rss_mb: rec.minutiae.cpu_rss_mb,
+                dsp_ema_alpha: rec.minutiae.dsp_ema_alpha, wal_page_count: rec.minutiae.wal_page_count,
+                sqlite_commit_ns: rec.minutiae.sqlite_commit_ns, network_rtt_ms: rec.minutiae.network_rtt_ms,
             });
         }
 
@@ -253,50 +227,25 @@ impl Storyteller {
         let metadata = ReportMetadata {
             report_id: format!("REP-{}", &Uuid::new_v4().to_string()[..8].to_uppercase()),
             generated_at_utc: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
-            node_id: node_id.to_string(),
-            platform: platform_info.to_string(),
-            session_start_utc: start_time_str.clone(),
-            session_end_utc: end_time_str.clone(),
-            elapsed_human,
-            total_records,
-            sequence_start,
-            sequence_end,
-            genesis_hash,
-            terminal_hash,
-            is_chain_valid,
+            node_id: node_id.to_string(), platform: platform_info.to_string(),
+            session_start_utc: start_time_str.clone(), session_end_utc: end_time_str.clone(),
+            elapsed_human, total_records, sequence_start, sequence_end, genesis_hash, terminal_hash, is_chain_valid,
             verification_notes: if is_chain_valid {
                 "Continuous SHA-256 hash-chain verified from genesis to terminal block.".to_string()
             } else {
                 "Integrity breach: prev_record_hash sequence mismatch detected.".to_string()
             },
         };
-
-        ReportDocument {
-            metadata,
-            summary,
-            acoustics,
-            subsystem_breakdown,
-            severity_breakdown,
-            timeline: forensic_timeline,
-        }
+        ReportDocument { metadata, summary, acoustics, subsystem_breakdown, severity_breakdown, timeline: forensic_timeline }
     }
 
     fn calculate_elapsed(start_ns: u128, end_ns: u128) -> String {
-        if end_ns <= start_ns {
-            return "0s".to_string();
-        }
+        if end_ns <= start_ns { return "0s".to_string(); }
         let total_secs = (end_ns - start_ns) / 1_000_000_000;
-        let hours = total_secs / 3600;
-        let minutes = (total_secs % 3600) / 60;
-        let seconds = total_secs % 60;
-
-        if hours > 0 {
-            format!("{}h {}m {}s", hours, minutes, seconds)
-        } else if minutes > 0 {
-            format!("{}m {}s", minutes, seconds)
-        } else {
-            format!("{}s", seconds)
-        }
+        let (hours, minutes, seconds) = (total_secs / 3600, (total_secs % 3600) / 60, total_secs % 60);
+        if hours > 0 { format!("{}h {}m {}s", hours, minutes, seconds) }
+        else if minutes > 0 { format!("{}m {}s", minutes, seconds) }
+        else { format!("{}s", seconds) }
     }
 
     fn build_empty_document(node_id: &str, platform_info: &str) -> ReportDocument {
@@ -304,40 +253,24 @@ impl Storyteller {
             metadata: ReportMetadata {
                 report_id: format!("REP-{}", &Uuid::new_v4().to_string()[..8].to_uppercase()),
                 generated_at_utc: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
-                node_id: node_id.to_string(),
-                platform: platform_info.to_string(),
-                session_start_utc: "N/A".to_string(),
-                session_end_utc: "N/A".to_string(),
-                elapsed_human: "0s".to_string(),
-                total_records: 0,
-                sequence_start: 0,
-                sequence_end: 0,
+                node_id: node_id.to_string(), platform: platform_info.to_string(),
+                session_start_utc: "N/A".to_string(), session_end_utc: "N/A".to_string(),
+                elapsed_human: "0s".to_string(), total_records: 0, sequence_start: 0, sequence_end: 0,
                 genesis_hash: "0000000000000000000000000000000000000000000000000000000000000000".to_string(),
                 terminal_hash: "0000000000000000000000000000000000000000000000000000000000000000".to_string(),
-                is_chain_valid: true,
-                verification_notes: "Empty dataset, zero records.".to_string(),
+                is_chain_valid: true, verification_notes: "Empty dataset, zero records.".to_string(),
             },
             summary: ExecutiveSummary {
                 assessment: ExecutiveAssessment::Nominal,
                 narrative_story: "No telemetry records were found in the specified audit source.".to_string(),
                 key_takeaways: vec!["Dataset is empty.".to_string()],
-                total_incidents: 0,
-                total_camera_bursts: 0,
-                total_bridge_dispatches: 0,
+                total_incidents: 0, total_camera_bursts: 0, total_bridge_dispatches: 0,
             },
             acoustics: AcousticInsights {
-                avg_baseline_db: 0.0,
-                min_ambient_db: 0.0,
-                max_peak_db: 0.0,
-                max_delta_db: 0.0,
-                spike_count: 0,
-                quiet_period_pct: 0.0,
-                moderate_period_pct: 0.0,
-                loud_period_pct: 0.0,
+                avg_baseline_db: 0.0, min_ambient_db: 0.0, max_peak_db: 0.0, max_delta_db: 0.0,
+                spike_count: 0, quiet_period_pct: 0.0, moderate_period_pct: 0.0, loud_period_pct: 0.0,
             },
-            subsystem_breakdown: HashMap::new(),
-            severity_breakdown: HashMap::new(),
-            timeline: Vec::new(),
+            subsystem_breakdown: HashMap::new(), severity_breakdown: HashMap::new(), timeline: Vec::new(),
         }
     }
 }
