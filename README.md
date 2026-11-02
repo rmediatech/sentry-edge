@@ -90,7 +90,7 @@ graph TD
 
     subgraph SovereignBackend["🌐 Self-Hosted Backend Infrastructure"]
         RelayGateway["🔌 Outbound Relay Gateway<br/>(relay.example.com:8084)"]
-        MediaSFU["⚡ WebRTC Media Server (SFU)<br/>(sfu.example.com:7880)"]
+        MediaGateway["⚡ Sovereign Media Gateway<br/>(media.example.com:8443)"]
     end
 
     subgraph OperatorViewport["📱 Remote End-User / Operator Client"]
@@ -101,11 +101,11 @@ graph TD
     Mic --> SentryDaemon
     Cam --> SentryDaemon
     SentryDaemon <== "Outbound-Only TLS WebSocket (0 Open Ports)" ==> RelayGateway
-    SentryDaemon -.->|"Sub-10ms WebRTC DataChannel"| MediaSFU
+    SentryDaemon -.->|"Sub-10ms WebRTC DataChannel"| MediaGateway
     RelayGateway <== "Encrypted WebSocket Stream" ==> ClientApp
     RelayGateway <== "Encrypted HTTPS / WSS" ==> MobileHUD
-    MediaSFU -.->|"Low-Latency Telepresence Stream"| ClientApp
-    MediaSFU -.->|"Low-Latency Telepresence Stream"| MobileHUD
+    MediaGateway -.->|"Low-Latency Telepresence Stream"| ClientApp
+    MediaGateway -.->|"Low-Latency Telepresence Stream"| MobileHUD
 ```
 
 ---
