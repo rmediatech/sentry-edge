@@ -22,7 +22,22 @@ use uuid::Uuid;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let timer = sovereign_telemetry::ExecutionTimer::start();
     let cli = Cli::parse();
+    if let Ok(sst) = sovereign_telemetry::TelemetryEngine::open("sentry_edge_telemetry.db", None, 256) {
+        let ev = sovereign_telemetry::TelemetryEvent::new(
+            "sentry-edge",
+            "edge.cli",
+            "local",
+            "sentry-cli",
+            "boot",
+            "sentry-edge cli boot",
+            sovereign_telemetry::Severity::Info,
+            sovereign_telemetry::RetentionTier::Forensic,
+        )
+        .with_timing(Some(0), timer.elapsed_nanos());
+        sst.record(ev);
+    }
     let platform = PlatformInfo::detect();
 
     if cli.generate_config {

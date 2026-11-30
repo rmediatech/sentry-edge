@@ -26,3 +26,4 @@ serde_json = { workspace = true }
 uuid = { workspace = true }
 chrono = { workspace = true }
 rusqlite = { workspace = true }
+sovereign-telemetry = { path = "../../../sovereign-telemetry" }
