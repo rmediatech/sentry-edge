@@ -6,7 +6,7 @@ use std::path::PathBuf;
 #[derive(Parser, Debug)]
 #[command(
     name = "sentry-edge",
-    author = "Rick <xuoxod> & Antigravity",
+    author = "RMediaTech LLC <rick@rmediatech.com>",
     version = "0.1.0",
     about = "Autonomous Sovereign Edge Sentinel & Live Acoustic Telepresence Watchdog"
 )]
