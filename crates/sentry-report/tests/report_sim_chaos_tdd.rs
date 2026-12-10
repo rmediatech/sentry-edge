@@ -95,7 +95,7 @@ fn test_sim_72_hour_soak_report_synthesis() {
 
         let rec = test_record(
             i,
-            "crunchbang-xua",
+            "edge-debian-node",
             if is_spike { SubsystemTag::CameraV4l2 } else { SubsystemTag::AudioDsp },
             if is_spike { Severity::Alert } else { Severity::Info },
             &summary,
@@ -108,7 +108,7 @@ fn test_sim_72_hour_soak_report_synthesis() {
         records.push(rec);
     }
 
-    let doc = ReportOrchestrator::from_records("crunchbang-xua", "linux-x86_64", &records);
+    let doc = ReportOrchestrator::from_records("edge-debian-node", "linux-x86_64", &records);
 
     assert_eq!(doc.metadata.total_records, 1000);
     assert_eq!(doc.metadata.sequence_start, 1);
@@ -120,7 +120,7 @@ fn test_sim_72_hour_soak_report_synthesis() {
     // Render HTML
     let html = ReportOrchestrator::render(&doc, ReportFormat::Html).unwrap();
     assert!(html.contains("1000 Verified Events"));
-    assert!(html.contains("crunchbang-xua"));
+    assert!(html.contains("edge-debian-node"));
 
     // Render Text
     let txt = ReportOrchestrator::render(&doc, ReportFormat::Text).unwrap();
